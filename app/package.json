@@ -1,0 +1,44 @@
+{
+  "name": "fireboy-watergirl-trilogy",
+  "productName": "Fireboy and Watergirl",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Fireboy and Watergirl",
+  "author": "cinarsavas",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "peer": "1.0.2",
+    "peerjs": "1.5.5"
+  },
+  "build": {
+    "appId": "personal.fbwg.trilogy",
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.png",
+      "game/**"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "tr"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "signExecutable": false
+    }
+  }
+}

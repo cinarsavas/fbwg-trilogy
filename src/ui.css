@@ -1,0 +1,33 @@
+:root{--u:1px}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;user-select:none}
+#root,#container{position:absolute;inset:0}canvas{display:block}#debug-fps{display:none}
+.txt{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;flex:none}
+.txt canvas{flex:none}
+button{background:none;border:0;padding:0;margin:0;cursor:pointer;outline:none}
+button:hover canvas,#onlineBtn:hover{filter:brightness(1.18)}
+button:active .x,button.stone:active canvas,#onlineBtn:active canvas{transform:scale(.95)}
+button:focus-visible{filter:drop-shadow(0 0 calc(var(--u)*5) #ffd21a)}
+.stone{width:calc(var(--u)*252);height:calc(var(--u)*117);background:url(ui/stone.png) center/100% 100% no-repeat;align-items:center;align-content:center;flex-wrap:nowrap;flex:none;margin:calc(var(--u)*-16) 0}
+.stone:active{background-image:url(ui/stone_down.png)}
+#onlineBtn{position:fixed;right:calc(var(--u)*40);top:calc(var(--u)*30);z-index:5;align-items:center}
+.tick{height:calc(var(--u)*40)}
+#online{position:fixed;inset:0;display:grid;place-items:center;z-index:6;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s;overflow:hidden}
+#online.on{opacity:1;pointer-events:auto}
+#panel{box-sizing:border-box;width:calc(var(--u)*1082);height:calc(var(--u)*642);padding:calc(var(--u)*66) calc(var(--u)*120);background:url(ui/board.png) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transform:translateY(calc(var(--u)*800));transition:transform .32s cubic-bezier(.2,.9,.3,1.12)}
+#online.on #panel{transform:none}
+.row{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*34)}
+.slab,.field{background:url(ui/slab.png) center/100% 100% no-repeat;width:calc(var(--u)*554);height:calc(var(--u)*124);display:grid;place-items:center}
+.field{position:relative;width:calc(var(--u)*380);height:calc(var(--u)*92);cursor:text}
+.field input{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;opacity:0;border:0;cursor:text}
+.field .txt{height:calc(var(--u)*48);min-width:1px;pointer-events:none;align-items:center;flex-wrap:nowrap}
+.field:focus-within .txt::after{content:"";width:calc(var(--u)*5);height:calc(var(--u)*36);background:#fc0;box-shadow:0 0 0 calc(var(--u)*2) #000;margin-left:calc(var(--u)*8);animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.who{display:flex;flex-direction:column;align-items:center;width:calc(var(--u)*250);gap:calc(var(--u)*6)}.who img{height:calc(var(--u)*165)}
+#toast,#note{position:fixed;left:0;right:0;pointer-events:none;z-index:8}
+#toast{bottom:calc(var(--u)*46);opacity:0;transition:opacity .2s}#toast.on{opacity:1}#note{top:46%}
+#fps{position:fixed;left:calc(var(--u)*14);top:calc(var(--u)*10);z-index:8;pointer-events:none}
+#boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*60);background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url(assets/images/TempleHallForest.jpg) center/cover #1c1710}
+#boot img{width:calc(var(--u)*860)}
+#boot-bar{position:relative;width:calc(var(--u)*444);height:calc(var(--u)*80);background:url(ui/LoaderHolder.png) center/100% 100%}
+#boot-fill{position:absolute;left:5%;top:25%;height:50%;width:90%;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);background:url(ui/LoaderBar.png) center/100% 100%}
+@media (prefers-reduced-motion:reduce){#panel,#online{transition:none}}
